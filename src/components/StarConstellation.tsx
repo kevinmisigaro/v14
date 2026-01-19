@@ -116,12 +116,12 @@ export default function StarConstellation({ onComplete, isComplete }: StarConste
 
   const getStarSize = (star: MessageStar) => {
     if (clickedStars.includes(star.id)) {
-      return 12;
+      return 16;
     }
     if (star.order === nextStarIndex && !isComplete) {
-      return 10;
+      return 14;
     }
-    return 7;
+    return 10;
   };
 
   const progress = Math.round((clickedStars.length / totalStars) * 100);
@@ -131,13 +131,13 @@ export default function StarConstellation({ onComplete, isComplete }: StarConste
       {/* Progress indicator */}
       {!isComplete && clickedStars.length > 0 && (
         <motion.div
-          className="fixed top-20 left-1/2 -translate-x-1/2 z-40"
+          className="fixed top-16 sm:top-20 left-1/2 -translate-x-1/2 z-40"
           initial={{ opacity: 0, y: -20 }}
           animate={{ opacity: 1, y: 0 }}
         >
-          <div className="bg-white/10 backdrop-blur-md rounded-full px-4 py-2 border border-white/20">
-            <div className="flex items-center gap-3">
-              <div className="w-32 h-2 bg-white/20 rounded-full overflow-hidden">
+          <div className="bg-white/10 backdrop-blur-md rounded-full px-3 sm:px-4 py-1.5 sm:py-2 border border-white/20">
+            <div className="flex items-center gap-2 sm:gap-3">
+              <div className="w-24 sm:w-32 h-1.5 sm:h-2 bg-white/20 rounded-full overflow-hidden">
                 <motion.div
                   className="h-full"
                   style={{ background: 'linear-gradient(to right, #ff6b9d, #ffd700)' }}
@@ -146,7 +146,7 @@ export default function StarConstellation({ onComplete, isComplete }: StarConste
                   transition={{ duration: 0.3 }}
                 />
               </div>
-              <span className="text-white/70 text-sm font-medium">{clickedStars.length}/{totalStars}</span>
+              <span className="text-white/70 text-xs sm:text-sm font-medium">{clickedStars.length}/{totalStars}</span>
             </div>
           </div>
         </motion.div>
@@ -342,13 +342,13 @@ export default function StarConstellation({ onComplete, isComplete }: StarConste
       <AnimatePresence>
         {showHint && !isComplete && clickedStars.length === 0 && (
           <motion.div
-            className="fixed bottom-24 left-1/2 -translate-x-1/2 z-30"
+            className="fixed bottom-20 sm:bottom-24 left-1/2 -translate-x-1/2 z-30 w-full max-w-xs sm:max-w-sm px-4"
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: 20 }}
           >
-            <div className="bg-white/10 backdrop-blur-md rounded-xl px-6 py-3 border border-white/20">
-              <p className="text-pink-200/90 text-sm md:text-base text-center">
+            <div className="bg-white/10 backdrop-blur-md rounded-lg sm:rounded-xl px-4 sm:px-6 py-2 sm:py-3 border border-white/20">
+              <p className="text-pink-200/90 text-xs sm:text-sm md:text-base text-center">
                 Click the glowing star to start drawing
               </p>
             </div>
